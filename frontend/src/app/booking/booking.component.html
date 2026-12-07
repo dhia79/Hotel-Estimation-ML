@@ -1,0 +1,94 @@
+<section class="booking-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="booking-form">
+                    <h3>Room Reservation</h3>
+
+                    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+                    <!-- Room Details -->
+                    <div *ngIf="room" class="room-details mb-4">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h4>{{ room.name }}</h4>
+                                <p><strong>Type:</strong> {{ room.type }}</p>
+                                <p><strong>Capacity:</strong> Max {{ room.capacity }} person(s)</p>
+                                <p><strong>Price per night:</strong> {{ room.price | currency:'TND':'symbol':'1.2-2' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Booking Form -->
+                    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="checkin">Check-in Date</label>
+                                    <input type="date" id="checkin" formControlName="checkInDate" class="form-control"
+                                        [min]="minDate" (change)="onCheckInDateChange()">
+                                    <div *ngIf="bookingForm.get('checkInDate')?.invalid && bookingForm.get('checkInDate')?.touched"
+                                        class="text-danger">
+                                        Check-in date is required.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="checkout">Check-out Date</label>
+                                    <input type="date" id="checkout" formControlName="checkOutDate"
+                                        class="form-control">
+                                    <div *ngIf="bookingForm.get('checkOutDate')?.invalid && bookingForm.get('checkOutDate')?.touched"
+                                        class="text-danger">
+                                        Check-out date is required.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests (optional)</label>
+                            <textarea id="specialRequests" formControlName="specialRequests" class="form-control"
+                                rows="3"></textarea>
+                        </div>
+
+                        <div class="booking-summary mt-4 p-3 bg-light" *ngIf="calculateNights() > 0">
+                            <h4>Booking Summary</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Number of nights:</strong> {{ calculateNights() }}</p>
+                                    <p><strong>Price per night:</strong> {{ room.price | currency:'TND':'symbol':'1.2-2'
+                                        }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Total:</strong> {{ calculateTotal() | currency:'TND':'symbol':'1.2-2' }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-secondary mr-2" routerLink="/rooms">Cancel</button>
+                            <button type="submit" class="primary-btn"
+                                [disabled]="bookingForm.invalid || isSubmitting || calculateNights() <= 0">
+                                {{ isSubmitting ? 'Booking in progress...' : 'Confirm Reservation' }}
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Bouton qui confirme une réservation -->
+
+<!-- Popup -->
+
+<!-- Appel du composant enfant avec les données et gestion de l'événement de fermeture -->
+<app-booking-confirmation *ngIf="showConfirmation" [bookingData]="selectedBooking" (close)="onClose()">
+</app-booking-confirmation>
+

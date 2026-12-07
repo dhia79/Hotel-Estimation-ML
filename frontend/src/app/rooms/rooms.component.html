@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Cabin:400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header Section Begin -->
+    <header class="header-section header-normal">
+        <div class="top-nav">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <ul class="tn-left">
+                            <li><i class="fa fa-phone"></i> +216 27168254</li>
+                            <li><i class="fa fa-envelope"></i> hotel.application.5starsgmail.com</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="tn-right">
+                            <div class="top-social">
+                                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                            <button (click)="logout()" class="bk-btn">Log out</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="menu-item">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10">
+                        <div class="nav-menu">
+                            <nav class="mainmenu">
+                                <ul>
+                                    <li class="active"><a href="">Home</a></li>
+                                    <li><a href="rooms">Rooms</a></li>
+                                    <li><a href="about-us">About Us</a></li>
+                                    <li><a href="blog">News</a></li>
+                                    <li><a href="contact">Contact</a></li>
+                                    <li><a href="customer-profile">Profile</a></li>
+                                    <li><a href="customer-bookings">my bookings </a></li>
+
+
+                                </ul>
+                            </nav>
+                            <div class="nav-right search-switch">
+                                <i class="icon_search"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Breadcrumb Section Begin -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-text">
+                        <h2>Our Rooms</h2>
+                        <div class="bt-option">
+                            <a href="">Home</a>
+                            <span>Rooms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Rooms Section Begin -->
+    <section class="rooms-section spad" *ngIf="rooms.length > 0; else noRooms">
+        <div class="container">
+            <div class="row">
+                <!-- Affichage des chambres -->
+                <div class="col-lg-4 col-md-6" *ngFor="let room of rooms">
+                    <div class="room-item">
+                        <img [src]="room.imageUrl" alt="{{ room.name }}" class="img-fluid" />
+                        
+                        <div class="ri-text">
+                            <h4>{{ room.name }}</h4>
+                            <h3>{{ room.price | currency:'TND':'symbol':'1.2-2' }}<span>/Per night</span></h3>
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="r-o">Type:</td>
+                                        <td>{{ room.type }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="r-o">Capacity:</td>
+                                        <td>Max {{ room.capacity }} person{{ room.capacity > 1 ? 's' : '' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="r-o">Available:</td>
+                                        <td>{{ room.available ? 'Disponible' : 'Non disponible' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="r-o">Services:</td>
+                                        <td>{{ room.description || 'Wifi, TV,...' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <a [routerLink]="['/booking', room.id]" class="primary-btn">Book</a>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Template alternatif si aucune chambre n'est disponible -->
+    <ng-template #noRooms>
+        <section class="rooms-section spad">
+            <div class="container">
+                <p>no rooms .</p>
+            </div>
+        </section>
+    </ng-template>
+    <!-- Pagination -->
+    <div class="room-pagination">
+        <a class="pagination-link" (click)="prevPage()" [ngClass]="{'disabled': pageNumber === 0}">Previous</a>
+        <span class="page-info">Page {{ pageNumber + 1 }} / {{ totalPages }}</span>
+        <a class="pagination-link" (click)="nextPage()" [ngClass]="{'disabled': pageNumber + 1 >= totalPages}">Next</a>
+    </div>
+
+
+
+    <!-- Rooms Section End -->
+
+    <!-- Footer Section Begin -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-text">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="ft-about">
+                            <p>We inspire and reach millions of travelers</p>
+                            <div class="fa-social">
+                                <i class="fa-brands fa-facebook"></i>
+                                <i class="fa-brands fa-twitter"></i>
+                                <i class="fa-brands fa-instagram"></i>
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 offset-lg-1">
+                        <div class="ft-contact">
+                            <h6>Contact Us</h6>
+                            <ul>
+                                <li>+216 27168254</li>
+                                <li>hotel.application.5starsgmail.com</li>
+                                <li>Tunisia , Nabeul</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 offset-lg-1">
+                        <div class="ft-newslatter">
+                            <h6>New latest</h6>
+                            <p>Get the latest updates and offers.</p>
+                            <form action="#" class="fn-form">
+                                <input type="text" placeholder="Email">
+                                <button type="submit"><i class="fa fa-send"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-option">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <ul>
+                            <li><a href="contact">Contact</a></li>
+                            <li><a href="about-us">About us </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Search model Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch"><i class="icon_close"></i></div>
+            <form class="search-model-form">
+                <input type="text" id="search-input" placeholder="Search here.....">
+            </form>
+        </div>
+    </div>
+    <!-- Search model end -->
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+/* Compact Card */
+.card {
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 0.75rem;
+    border: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    background-color: #fdfdfd;
+    padding: 1rem 1.5rem;
+}
+
+/* Card header */
+.card-header {
+    background: #fff;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+/* Labels */
+label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+/* Input fields */
+.form-control {
+    height: 36px;
+    font-size: 0.9rem;
+    border-radius: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid #ced4da;
+}
+
+/* Focus effect */
+.form-control:focus {
+    border-color: #5a6dd0;
+    box-shadow: 0 0 0 0.15rem rgba(90, 109, 208, 0.2);
+}
+
+/* Submit button */
+.btn-success {
+    font-size: 0.9rem;
+    padding: 0.4rem 1.2rem;
+    background-color:#dfa974;
+    border-color: #dfa974;
+    border-radius: 0.4rem;
+    font-weight: 500;
+}
+
+.btn-success:hover {
+    background-color: #dfa974;
+    border-color: #dfa974;
+}
+
+/* Error message */
+.text-danger {
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .card {
+        padding: 1rem;
+    }
+
+    .card-header {
+        font-size: 1rem;
+    }
+}

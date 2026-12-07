@@ -1,0 +1,14 @@
+<div class="modal-overlay" *ngIf="booking">
+    <div class="modal-content card booking-card">
+        <h2>Booking Confirmation</h2>
+        <p><strong>Room Name:</strong> {{ booking.roomName }}</p>
+        <p><strong>Check-in Date:</strong> {{ booking.checkInDate }}</p>
+        <p><strong>Check-out Date:</strong> {{ booking.checkOutDate }}</p>
+        <button class="pay-btn"(click)="onPay()">Pay Now</button>
+
+       <!-- <button class="pay-btn" (click)="onPay()">Pay Now</button> -->
+
+
+    <button (click)="onClose()">Close</button>
+    </div>
+</div>

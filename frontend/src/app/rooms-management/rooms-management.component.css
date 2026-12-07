@@ -1,0 +1,379 @@
+.section-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #34495e, #4e73df);
+    }
+}
+
+/* Titles */
+.section-container h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 15px;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #34495e, #4e73df);
+        border-radius: 2px;
+    }
+}
+
+.section-container h4 {
+    text-align: center;
+    color: #34495e;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Create Room Button */
+.create-room-btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 12px rgba(52, 73, 94, 0.2);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: all 0.6s ease;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(52, 73, 94, 0.3);
+
+        &::before {
+            left: 100%;
+        }
+    }
+
+    i {
+        margin-right: 8px;
+    }
+}
+
+/* Card for adding room */
+.add-room-card {
+    padding: 30px;
+    margin-bottom: 40px;
+    background-color: #f8fafc;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e9ecef;
+}
+
+/* Form styles */
+form .form-group {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 0.95rem;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="file"],
+form textarea,
+form select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+
+    &:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.1);
+        outline: none;
+    }
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+form input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    accent-color: #34495e;
+}
+
+/* Form actions (buttons) */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-actions button[type="button"] {
+    background-color: #f1f3f5;
+    color: #34495e;
+    border: 1px solid #dfe6e9;
+
+    &:hover {
+        background-color: #e9ecef;
+        transform: translateY(-1px);
+    }
+}
+
+.form-actions button[type="submit"] {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(52, 73, 94, 0.2);
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(52, 73, 94, 0.3);
+    }
+}
+
+/* Table styles */
+.table-container {
+    overflow-x: auto;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    color: white;
+}
+
+.table th {
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+
+    &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 60%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.2);
+    }
+}
+
+.table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f3f5;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: #f8fafc;
+    }
+
+    &:last-child td {
+        border-bottom: none;
+    }
+}
+
+/* Action buttons inside table */
+.table .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.table button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.table button.edit-btn {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: #2196F3;
+    border: 1px solid rgba(33, 150, 243, 0.3);
+
+    &:hover {
+        background-color: rgba(33, 150, 243, 0.2);
+    }
+}
+
+.table button.delete-btn {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+
+    &:hover {
+        background-color: rgba(244, 67, 54, 0.2);
+    }
+}
+
+/* Pagination controls */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.pagination-controls button {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 10px rgba(52, 73, 94, 0.2);
+
+    &:hover:not([disabled]) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(52, 73, 94, 0.3);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background: #bdc3c7;
+    }
+}
+
+.pagination-controls span {
+    font-size: 1rem;
+    color: #34495e;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+}
+/* ================ DARK MODE SUPPORT ================ */
+body.dark-mode {
+    .section-container {
+        background: var(--bg-secondary);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h3,
+    h4 {
+        color: var(--text-primary);
+    }
+
+    .add-room-card {
+        background-color: var(--bg-tertiary);
+        border-color: var(--border-color);
+    }
+
+    form label {
+        color: var(--text-primary);
+    }
+
+    form input,
+    form textarea,
+    form select {
+        background-color: var(--bg-secondary);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+    }
+
+    .table {
+        background-color: var(--bg-secondary);
+
+        td {
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-tertiary);
+        }
+    }
+
+    .pagination-controls span {
+        color: var(--text-primary);
+    }
+}

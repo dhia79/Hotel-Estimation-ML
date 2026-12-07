@@ -1,0 +1,15 @@
+<div class="dashboard-container">
+    <!-- Sidebar with toggle state -->
+    <app-side-bar [isCollapsed]="isSidebarCollapsed"></app-side-bar>
+
+    <!-- Main Content -->
+    <div class="main-content" [class.collapsed]="isSidebarCollapsed">
+        <!-- Toggle Button -->
+<button class="dark-mode-toggle" (click)="toggleDarkMode()">
+    {{ isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode' }}
+</button>
+
+        <!-- Dynamic Content -->
+<router-outlet></router-outlet>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+<!-- Offcanvas Menu Section Begin -->
+<div class="offcanvas-menu-overlay"></div>
+<div class="canvas-open">
+    <i class="icon_menu"></i>
+</div>
+<div class="offcanvas-menu-wrapper">
+    <div class="canvas-close">
+        <i class="icon_close"></i>
+    </div>
+    <div class="search-icon search-switch">
+        <i class="icon_search"></i>
+    </div>
+
+  
+    <div id="mobile-menu-wrap"></div>
+    <div class="top-social">
+        <a href="#"><i class="fa fa-facebook"></i></a>
+        <a href="#"><i class="fa fa-twitter"></i></a>
+        <a href="#"><i class="fa fa-tripadvisor"></i></a>
+        <a href="#"><i class="fa fa-instagram"></i></a>
+    </div>
+    <ul class="top-widget">
+        <li><i class="fa fa-phone"></i> +216 27168254</li>
+        <li><i class="fa fa-envelope"></i> hotel.application.5starsgmail.com</li>
+    </ul>
+</div>
+<!-- Offcanvas Menu Section End -->
+
+<!-- Header Section Begin -->
+<header class="header-section">
+    <div class="top-nav">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <ul class="tn-left">
+                        <li><i class="fa fa-phone"></i> +216 27168254</li>
+                        <li><i class="fa fa-envelope"></i> hotel.application.5starsgmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="tn-right">
+                        <div class="top-social">
+                            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                        <button (click)="logout()" class="bk-btn">Log out</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="menu-item">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10">
+                    <div class="nav-menu">
+                        <nav class="mainmenu">
+                            <ul>
+                                <li class="active"><a href="">Home</a></li>
+                                <li><a href="rooms">Rooms</a></li>
+                                <li><a href="about-us">About Us</a></li>
+                                <li><a href="blog">News</a></li>
+                                <li><a href="contact">Contact</a></li>
+                                <li><a href="customer-profile">Profile</a></li>
+                                <li><a href="customer-bookings">my bookings </a></li>
+
+
+                            </ul>
+                        </nav>
+                        <div class="nav-right search-switch">
+                            <i class="icon_search"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Header End -->
+
+<!-- Profile Update Section -->
+<!-- Profile Update Section -->
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg">
+        <div class="card-header">
+            <h4 class="mb-0">Update Your Profile</h4>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+                <div class="form-group mb-3">
+                    <label for="name">First Name</label>
+                    <input type="text" id="name" formControlName="name" class="form-control"
+                        placeholder="Enter your first name" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" formControlName="lastName" class="form-control"
+                        placeholder="Enter your last name" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" formControlName="email" class="form-control"
+                        placeholder="Enter your email" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="phoneNumber">Phone number</label>
+                    <input type="text" id="phoneNumber" formControlName="phoneNumber" class="form-control"
+                        (keypress)="allowOnlyNumbers($event)" />
+                    <div *ngIf="profileForm.get('phoneNumber')?.invalid && profileForm.get('phoneNumber')?.touched"
+                        class="text-danger">
+                        Invalid phone number
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" formControlName="password" class="form-control"
+                        placeholder="Enter new password" />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="newPassword">New Password</label>
+                    <input id="newPassword" type="password" class="form-control" formControlName="newPassword"
+                        placeholder="Enter a new password (optional)" />
+                    <div *ngIf="profileForm.get('newPassword')?.invalid && profileForm.get('newPassword')?.touched"
+                        class="text-danger">
+                        <small>Password must be at least 8 characters.</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100" [disabled]="profileForm.invalid">
+                    Update Profile
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmDelete() {
+        if (confirm("Are you sure you want to delete your account? This action cannot be undone.")) {
+            window.location.href = "delete-account.html"; // Redirect to delete action
+        }
+    }
+</script>

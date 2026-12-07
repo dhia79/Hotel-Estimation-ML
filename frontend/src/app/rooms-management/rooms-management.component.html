@@ -1,0 +1,136 @@
+<!-- ==================== ROOMS SECTION ==================== -->
+<section class="section-container">
+    <h3>Rooms Management</h3>
+
+    <!-- Create Room Button -->
+    <button class="create-room-btn" (click)="toggleCreateRoomForm()">
+        {{ showCreateForm ? 'Cancel' : 'Create Room' }}
+    </button>
+
+                    <!-- Input to manually enter a city -->
+            <div class="mb-3" *ngIf="!showCreateForm">
+                <label for="cityInput" class="form-label">Enter City Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="cityInput"
+                    [(ngModel)]="selectedCity"
+                    placeholder="e.g., Tunis"
+                />
+            </div>
+
+            <!-- Change Price Button -->
+            <button
+                class="btn btn-primary"
+                (click)="changePrice()"
+                [disabled]="isLoading"
+                *ngIf="!showCreateForm"
+            >
+                {{ isLoading ? 'Updating Prices...' : 'Change Price' }}
+            </button>
+
+
+    <!-- Room Form -->
+    <div *ngIf="showCreateForm" class="card add-room-card">
+        <h4>{{ isEditMode ? 'Edit Room' : 'Add New Room' }}</h4>
+        <form (ngSubmit)="isEditMode ? updateRoom() : addRoom()">
+            <div class="form-group">
+                <label for="roomName">Room Name:</label>
+                <input type="text" id="roomName" [(ngModel)]="roomForm.name" name="name" required />
+            </div>
+            <div class="form-group">
+                <label for="roomType">Room Type:</label>
+                <select id="roomType" [(ngModel)]="roomForm.type" name="type" required>
+                    <option value="" disabled selected>Select Room Type</option>
+                    <option *ngFor="let type of roomTypes" [value]="type">{{ type }}</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="roomPrice">Price:</label>
+                <input type="number" id="roomPrice" [(ngModel)]="roomForm.price" name="price" required />
+            </div>
+
+            <div class="form-group">
+                <label for="roomCapacity">Capacity:</label>
+                <input type="number" id="roomCapacity" [(ngModel)]="roomForm.capacity" name="capacity" required />
+            </div>
+
+            <div class="form-group">
+                <label for="roomDescription">Description:</label>
+                <textarea id="roomDescription" [(ngModel)]="roomForm.description" name="description" rows="3"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="roomImage">Room Image:</label>
+                <input type="file" id="roomImage" (change)="onFileChange($event)" name="image" />
+            </div>
+
+
+            <div class="form-group">
+                <label for="roomAvailable">Available:</label>
+                <input type="checkbox" id="roomAvailable" [(ngModel)]="roomForm.available" name="available" />
+            </div>
+
+            <div class="form-actions">
+                <button type="button" (click)="cancelEdit()">Cancel</button>
+                <button type="submit" [disabled]="!roomForm.name || !roomForm.type || !roomForm.price">
+                    {{ isEditMode ? 'Update' : 'Submit' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Rooms Table -->
+    <div *ngIf="rooms.length > 0; else noRooms">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Capacity</th>
+                    <th>description</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let room of rooms">
+                    <td>{{ room.id }}</td>
+                    <td>{{ room.name }}</td>
+                    <td>{{ room.type }}</td>
+                    <td>{{ room.price | currency:'TND':'symbol':'1.2-2' }}</td>
+                    <td>{{ room.capacity }}</td>
+                    <td>{{ room.description }}</td>
+                    <td>{{ room.available ? 'Yes' : 'No' }}</td>
+
+
+                    <td>
+                        <button (click)="editRoom(room)" title="edit">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button (click)="deleteRoom(room.id)" title="delete">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+       <div class="pagination-controls">
+    <button (click)="prevPage()" [disabled]="pageNumber === 0">Previous</button>
+    <span>Page {{ pageNumber + 1 }} / {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="pageNumber + 1 >= totalPages">Next</button>
+</div>
+
+    </div>
+
+    <ng-template #noRooms>
+        <p>No rooms available</p>
+    </ng-template>
+</section>

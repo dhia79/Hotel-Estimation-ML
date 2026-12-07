@@ -1,0 +1,88 @@
+<!-- ==================== RESERVATIONS SECTION ==================== -->
+<section class="section-container">
+    <h3>Reservation Management</h3>
+
+    <!-- Reservation Form -->
+    <div *ngIf="showCreateReservationForm" class="card mb-4">
+        <div class="card-body">
+            <form>
+                <div class="form-group">
+                    <label>Customer</label>
+                    <select class="form-control" [(ngModel)]="reservationForm.customerId" name="customerId" required>
+                        <option *ngFor="let user of users" [value]="user.id">{{ user.username }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Room</label>
+                    <select class="form-control" [(ngModel)]="reservationForm.roomId" name="roomId" required>
+                        <option *ngFor="let room of rooms" [value]="room.id">{{ room.name }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" class="form-control" [(ngModel)]="reservationForm.startDate" name="startDate"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" class="form-control" [(ngModel)]="reservationForm.endDate" name="endDate"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    {{ isEditReservationMode ? 'Update' : 'Create' }}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reservations Table -->
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Room ID</th>
+                    <th>Room Name</th>
+                    <th>Check-In Date</th>
+                    <th>Check-Out Date</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let reservation of reservations">
+                    <td>{{ reservation.roomId }}</td>
+                    <td>{{ reservation.roomName }}</td>
+                    <td>{{ reservation.checkInDate | date: 'shortDate' }}</td>
+                    <td>{{ reservation.checkOutDate | date: 'shortDate' }}</td>
+                    <td>{{ reservation.price }} TND</td>
+                    <td>
+                        <span [ngClass]="{
+                  'badge badge-warning': reservation.reservationStatus === 'PENDING',
+                  'badge badge-success': reservation.reservationStatus === 'Approved',
+                  'badge badge-danger': reservation.reservationStatus === 'REJECTED'
+                }">
+                            {{ (reservation.reservationStatus) }}
+                        </span>
+                    </td>
+                    <td>
+                        <select [(ngModel)]="reservation.reservationStatus"
+                            (change)="changeStatus(reservation.id, reservation.reservationStatus)" class="form-select">
+                            <option value="Approved">Approved</option>
+                            <option value="REJECTED">Rejected</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <button (click)="goToPreviousReservationPage()" [disabled]="reservationPageNumber === 0">Previous</button>
+        <span>Page {{ reservationPageNumber + 1 }} of {{ reservationTotalPages }}</span>
+        <button (click)="goToNextReservationPage()"
+            [disabled]="reservationPageNumber >= reservationTotalPages - 1">Next</button>
+
+    </div>
+</section>

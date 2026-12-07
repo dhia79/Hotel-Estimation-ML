@@ -1,0 +1,53 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Card générique */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* Style pour la card d’erreur */
+.error-card {
+    border-left: 6px solid #d9534f;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Card de confirmation */
+.booking-card h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.booking-card p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+/* Bouton de paiement */
+.pay-btn {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.pay-btn:hover {
+    background-color: #2980b9;
+}
